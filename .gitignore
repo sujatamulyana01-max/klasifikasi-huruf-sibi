@@ -1,0 +1,12 @@
+# Dataset foto (disimpan di Google Drive)
+dataset/
+*.zip
+
+# Model besar (diunggah lewat GitHub Releases)
+*.keras
+*.h5
+
+# Lingkungan Python dan Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
