@@ -2,15 +2,13 @@
 
 Kami membuat model untuk mengenali huruf A sampai Z dalam SIBI (Sistem Isyarat Bahasa Indonesia) dari foto tangan. Modelnya CNN yang ditambah crop tangan dan landmark dari MediaPipe. Ada juga demo webcam sederhana yang bisa dijalankan di laptop.
 
-## Group 1
+## Anggota
 
-| Nama | NIM |
-|---|---|
-| Sujata Mulyana | 116351 |
-| Revasya Salma Regina | 115982 |
-| William Eka Saputra | 112825 |
-| Nichols Liuhoward | 136104 |
-| Nikki Tirta Iwan | 112922 |
+- Sujata Mulyana
+- Revasya Salma Regina
+- William Eka Saputra
+- Nichols Liuhoward
+- Nikki Tirta Iwan
 
 ## Latar belakang
 
