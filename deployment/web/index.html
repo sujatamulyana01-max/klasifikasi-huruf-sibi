@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengenalan Huruf SIBI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>Pengenalan huruf SIBI</h1>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="panel input" id="webcam-panel" aria-labelledby="webcam-title">
+      <div class="panel-heading">
+        <h2 id="webcam-title">Pratinjau kamera</h2>
+        <span class="camera-indicator" aria-hidden="true"></span>
+      </div>
+      <div class="camera-view">
+        <video id="video" aria-label="Pratinjau webcam" autoplay muted playsinline hidden></video>
+        <span id="camera-placeholder">Kamera belum menyala</span>
+      </div>
+      <div class="camera-controls">
+        <button id="camera-toggle" class="primary" type="button">Nyalakan webcam</button>
+        <div>
+          <p class="camera-tip">Peragakan satu huruf dengan satu tangan.</p>
+          <p id="camera-status" class="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <div class="side-column">
+      <section class="panel result" aria-labelledby="hasil">
+        <div class="panel-heading"><h2 id="hasil">Hasil prediksi</h2></div>
+        <p id="empty" class="empty">Hasil muncul saat tangan terdeteksi.</p>
+        <div id="result" class="result-body" hidden>
+          <div class="main-prediction">
+            <strong id="letter"></strong>
+            <span>Huruf teratas</span>
+          </div>
+          <h3>Skor model</h3>
+          <ol class="scores" id="scores"></ol>
+          <figure class="model-input">
+            <img id="crop" alt="Potongan gambar tangan yang diterima model">
+            <figcaption>Crop tangan · 192 × 192</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="panel guide" aria-labelledby="guide-title">
+        <div class="panel-heading"><h2 id="guide-title">Abjad SIBI A–Z</h2></div>
+        <div class="guide-body">
+          <figure>
+            <a href="/abjad-sibi.webp" target="_blank" rel="noopener" aria-label="Buka gambar abjad SIBI ukuran penuh">
+              <img src="/abjad-sibi.webp" width="980" height="980" alt="Bagan bentuk tangan untuk huruf SIBI A sampai Z. Huruf J dan Z disertai panah arah gerak.">
+            </a>
+          </figure>
+          <div class="guide-notes">
+            <p>Sumber ilustrasi <a href="https://repository.dinamika.ac.id/id/eprint/6259/13/18410200050-2022-UNIVERSTIAS%20DINAMIKA.pdf#page=20" target="_blank" rel="noopener">Maharsi (2018), dikutip pada Gambar 2.1, Universitas Dinamika</a>.</p>
+            <p><a href="https://pkplk.kemendikdasmen.go.id/sibi/petunjuk" target="_blank" rel="noopener">Petunjuk Kamus SIBI Kemendikdasmen</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
