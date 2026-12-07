@@ -1,8 +1,6 @@
-# Klasifikasi Huruf SIBI dengan CNN, Crop Tangan, dan Landmark MediaPipe
+# Klasifikasi Huruf SIBI
 
-Proyek akhir (UAS) mata kuliah **IS794 Deep Learning**, kelas B-EN, Universitas Multimedia Nusantara.
-
-Proyek ini mengenali 26 huruf alfabet SIBI (Sistem Isyarat Bahasa Indonesia) dari foto tangan. Pendekatannya ATM (Amati, Tiru, Modifikasi) terhadap jurnal pembanding, memakai dataset yang dikumpulkan sendiri, dan dilengkapi demo webcam lokal.
+Kami membuat model untuk mengenali huruf A sampai Z dalam SIBI (Sistem Isyarat Bahasa Indonesia) dari foto tangan. Modelnya CNN yang ditambah crop tangan dan landmark dari MediaPipe. Ada juga demo webcam sederhana yang bisa dijalankan di laptop.
 
 ## Group 1
 
@@ -14,72 +12,70 @@ Proyek ini mengenali 26 huruf alfabet SIBI (Sistem Isyarat Bahasa Indonesia) dar
 | Nichols Liuhoward | 136104 |
 | Nikki Tirta Iwan | 112922 |
 
-## Jurnal pembanding
+## Latar belakang
 
-Rebrastya et al. (2025), *Optimization of Convolutional Neural Network Algorithm for Indonesian Sign Language Classification*, IJACSA 16(9).
+Jurnal acuan kami adalah Rebrastya et al. (2025), *Optimization of Convolutional Neural Network Algorithm for Indonesian Sign Language Classification* (IJACSA 16(9)). Akurasi ujinya 87,1%. Tetapi saat dites real-time, huruf M cuma benar 70% dan N 63%. Kedua huruf ini memang mirip, bedanya hanya di jari yang menutupi ibu jari.
 
-Jurnal tersebut mendapat akurasi uji 87,1%. Namun pada uji real-time, huruf M hanya dikenali 70% dan N 63%. Masalah huruf yang bentuknya mirip inilah yang kami angkat.
+Kami pakai pendekatan ATM:
 
-| Tahap | Isi |
-|---|---|
-| Amati | M dan N hanya berbeda pada jari yang menutupi ibu jari, dan detail ini hilang saat foto diperkecil |
-| Tiru | Baseline meniru CNN Test 3 jurnal: Conv 24-48-96, dropout 0,35 dan 0,25, Dense 128, input grayscale 192x192, split 68/17/15 |
-| Modifikasi | Crop tangan berdasarkan landmark MediaPipe, ditambah 63 nilai landmark yang dinormalisasi sebagai input kedua |
+- **Amati:** detail jari M dan N hilang waktu foto diperkecil ke 192x192.
+- **Tiru:** baseline kami mengikuti CNN di jurnal (3 lapis konvolusi 24-48-96, dropout, Dense 128, input grayscale 192x192, split data 68/17/15).
+- **Modifikasi:** tangan di-crop dulu berdasarkan landmark MediaPipe, lalu 21 titik tangan (63 angka) dimasukkan sebagai input kedua.
 
 ## Dataset
 
-- Data primer yang difoto sendiri oleh anggota kelompok, terdiri dari 1.472 foto untuk 26 kelas (A sampai Z).
-- Setelah cleaning tersisa 1.440 foto. Yang dibuang: 2 duplikat dan 30 foto yang terlalu gelap atau terlalu terang.
-- Foto tidak disertakan di repositori ini. Tautan Google Drive ada di sel pertama notebook. Daftar foto yang lolos cleaning ada di `dataset_bersih.csv`.
+Foto diambil sendiri oleh anggota kelompok. Jumlahnya 1.472 foto untuk 26 huruf. Setelah dibersihkan tersisa 1.440, karena ada 2 foto duplikat dan 30 foto yang terlalu gelap atau terlalu terang.
+
+Foto-fotonya tidak kami taruh di repo ini. Link Google Drive ada di bagian atas notebook. Daftar foto yang dipakai ada di `dataset_bersih.csv`.
 
 ## Hasil
 
-Model diuji pada 216 foto uji dari satu pembagian stratified.
+Dites pada 216 foto uji:
 
-| | Baseline | Modifikasi terpilih |
+| | Baseline | Modifikasi |
 |---|---|---|
-| Akurasi uji | 61,57% | 96,76% |
-| Macro F1 uji | 0,61 | 0,97 |
-| Recall M | 2/7 | 7/7 |
-| Recall N | 4/7 | 7/7 |
+| Akurasi | 61,57% | 96,76% |
+| Macro F1 | 0,61 | 0,97 |
+| Recall M | 2 dari 7 | 7 dari 7 |
+| Recall N | 4 dari 7 | 7 dari 7 |
 
-Model terpilih adalah model modifikasi dengan dropout dan Adam 0,001. Kenaikan akurasi ini datang dari dua perubahan sekaligus, yaitu input dan learning rate. Pada learning rate yang sama (0,0001), model modifikasi mencapai 87,96%. Notebook juga membandingkan regularisasi L1, L2, dan dropout.
+Model modifikasi yang dipakai adalah versi dropout dengan Adam learning rate 0,001. Kalau learning rate-nya disamakan dengan baseline (0,0001), akurasinya 87,96%. Jadi kenaikan sampai 96,76% juga dipengaruhi learning rate, bukan cuma crop dan landmark. Perbandingan L1, L2, dan dropout ada di notebook.
 
-## Struktur repositori
+## Isi repo
 
-```
-SIBI_CNN_Final.ipynb    Notebook lengkap beserta output (CRISP-DM)
-dataset_bersih.csv      Daftar foto setelah cleaning
-models/                 Urutan label
-deployment/             Demo webcam lokal (Python dan web)
-hasil_uji_webcam/       Tangkapan layar uji webcam per huruf
-```
+- `SIBI_CNN_Final.ipynb`: notebook lengkap dengan output, dari business understanding sampai deployment
+- `dataset_bersih.csv`: daftar foto setelah cleaning
+- `models/`: urutan label huruf
+- `deployment/`: kode demo webcam
+- `hasil_uji_webcam/`: screenshot saat demo dicoba per huruf
 
 ## Menjalankan demo webcam
 
-1. Unduh `sibi_deployment.keras` dari halaman **Releases** repositori ini, lalu taruh di `deployment/models/`. File ini sekitar 108 MiB, jadi melebihi batas 100 MiB per file di repositori GitHub.
-2. Siapkan Python 3.10 64-bit di Windows, lalu jalankan dari folder `deployment`:
-   ```powershell
+File model (`sibi_deployment.keras`) ukurannya sekitar 108 MB. File sebesar itu tidak bisa masuk repo GitHub biasa, jadi kami taruh di halaman **Releases**.
+
+1. Download `sibi_deployment.keras` dari Releases, lalu simpan di `deployment/models/`.
+2. Install library (Windows, Python 3.10):
+   ```
+   cd deployment
    py -3.10 -m venv .venv
    .venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
-3. Klik dua kali `Jalankan_Demo.bat`, buka http://127.0.0.1:8766, lalu klik **Nyalakan webcam**.
+3. Jalankan `Jalankan_Demo.bat`, buka http://127.0.0.1:8766 di browser, lalu klik **Nyalakan webcam**.
 
-Di demo webcam, keluaran CNN digabung dengan pengklasifikasi kecil berbasis posisi titik tangan, ditambah aturan untuk pasangan D/L, C/O, U/D/R, dan T/X. Penjelasannya ada di `deployment/README.md`.
+Di demo webcam, hasil CNN digabung dengan klasifikasi kecil berdasarkan posisi titik jari. Kami juga menambahkan beberapa aturan untuk huruf yang sering tertukar di kamera (D/L, C/O, U/D/R, T/X). Penjelasannya ada di `deployment/README.md`.
 
-## Menjalankan ulang notebook
+## Menjalankan notebook
 
-1. Unduh dataset dari tautan Google Drive di notebook, lalu ekstrak sebagai folder `dataset/` (satu subfolder per huruf) di samping notebook.
-2. Jalankan semua sel. File MediaPipe `hand_landmarker.task` akan diunduh otomatis ke `models/`.
+Download dataset dari link Drive, ekstrak jadi folder `dataset/` (isinya satu folder per huruf) di sebelah notebook, lalu jalankan semua cell. File `hand_landmarker.task` dari MediaPipe akan terunduh otomatis.
 
 ## Keterbatasan
 
-- Hasil berasal dari satu pembagian data dan satu seed.
-- Data uji per huruf hanya 7 sampai 10 foto, jadi satu kesalahan bisa mengubah recall cukup besar.
-- Ada 33 kelompok foto yang hampir sama yang muncul di data latih sekaligus data uji.
-- Uji webcam belum diukur sebagai akurasi berlabel, dan model belum diuji pada peraga baru.
+- Data hanya dibagi satu kali dengan satu seed.
+- Foto uji per huruf cuma 7 sampai 10, jadi satu salah tebak sudah cukup mengubah recall.
+- Masih ada 33 kelompok foto yang mirip sekali yang muncul di data latih dan data uji.
+- Demo webcam belum diuji dengan data berlabel, dan model belum dicoba pada orang di luar kelompok.
 
-## Kredit
+## Sumber
 
-- Ilustrasi abjad SIBI pada demo: Maharsi (2018), dikutip pada Gambar 2.1 repositori Universitas Dinamika.
-- Deteksi titik tangan: MediaPipe Hand Landmarker (Google).
+- Gambar abjad SIBI di demo: Maharsi (2018), dikutip dari Gambar 2.1 repositori Universitas Dinamika.
+- Deteksi tangan: MediaPipe Hand Landmarker dari Google.
